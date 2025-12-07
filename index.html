@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Website to ZIP Converter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="zip.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-archive"></i>
+                <span>Url Website To Zip</span>
+            </div>
+            <h1>Webpage To ZIP Converter</h1>
+            <p class="tagline">Konversi halaman web menjadi file ZIP Eksternal Cepat, Aman, dan Mudah Digunakan.</p>
+        </header>
+        
+        <main>
+            <div class="main-card">
+                <div class="input-section">
+                    <div class="input-label">
+                        <i class="fas fa-link"></i>
+                        <span>Masukkan URL Halaman Web</span>
+                    </div>
+                    
+                    <div class="url-input-container">
+                        <i class="fas fa-globe url-icon"></i>
+                        <input type="text" id="urlInput" class="url-input" placeholder="https://example.com">
+                    </div>
+                    
+                    <div id="validationMessage" class="validation-message">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="validationText">URL harus dimulai dengan https://</span>
+                    </div>
+                    
+                    <div class="patchloader-section">
+                        <div class="patchloader-title">
+                            <i class="fas fa-cog"></i>
+                            <span>Patchloader - Nama File ZIP</span>
+                        </div>
+                        
+                        <div class="name-input-container">
+                            <i class="fas fa-file-signature name-icon"></i>
+                            <input type="text" id="zipNameInput" class="name-input" placeholder="nama-file-zip (tanpa ekstensi .zip)">
+                        </div>
+                        
+                        <div class="name-hint">
+                            <i class="fas fa-lightbulb"></i> Nama file akan otomatis disesuaikan berdasarkan URL jika dikosongkan
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-section">
+                    <button id="convertBtn" class="convert-btn" disabled>
+                        <i class="fas fa-file-archive"></i>
+                        <span>Konversi ke ZIP</span>
+                    </button>
+                </div>
+                
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <div class="loading-text" id="loadingText">Memulai proses konversi...</div>
+                    <div class="loading-details" id="loadingDetails">
+                        Mengunduh halaman web dan mengonversi ke format ZIP
+                    </div>
+                </div>
+                
+                <div id="resultSection" class="result-section">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Konversi Berhasil!</span>
+                    </div>
+                    
+                    <div class="result-info">
+                        <div class="info-card">
+                            <div class="info-label">Nama File ZIP</div>
+                            <div class="info-value" id="resultName">-</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">Ukuran File</div>
+                            <div class="info-value" id="resultSize">-</div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-label">Versi</div>
+                            <div class="info-value" id="resultVersion">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="file-contents">
+                        <div class="file-contents-title">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Konten File ZIP:</span>
+                        </div>
+                        <ul class="file-list">
+                            <li>
+                                <i class="fas fa-file-code file-icon"></i>
+                                <span>Blank.js</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-file-code file-icon"></i>
+                                <span>Killui.js</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-file file-icon"></i>
+                                <span id="websiteFileName">website_content.html</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="download-section">
+                        <button id="downloadBtn" class="download-link">
+                            <i class="fas fa-download"></i>
+                            <span>Unduh File ZIP</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="developer">SakayanagiARS</div>
+            <div class="copyright">Url Website To Zip Converter &copy; 2023</div>
+        </div>
+    </footer>
+    
+    <!-- Container untuk notifikasi -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="web.js"></script>
+    <script src="zip.js"></script>
+</body>
+</html>
